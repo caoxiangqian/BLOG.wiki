@@ -1,13 +1,14 @@
 # 参考指导
 https://gofrp.org/zh-cn/docs/overview/
 
-# 服务端安装
+# 本人基于ubuntu系统安装
+
+# 服务端安装，即公网服务器
 * 下载软件包
 wget https://github.com/fatedier/frp/releases/download/v0.67.0/frp_0.67.0_linux_amd64.tar.gz
 * 修改服务端配置，文件名：frps.toml
-
-参考配置如下：
 ```
+# 参考配置如下
 bindPort = 7000
 auth.token = "自己生成一个随机字符串用来做通信认证"
 # 默认为 127.0.0.1，如果需要公网访问，需要修改为 0.0.0.0。
@@ -23,18 +24,49 @@ webServer.password = "生成一个密码"
 ./frps -c ./frps.toml
 ```
 * 开启防火墙
+```shell
 ufw allow 7000
 ufw allow 7500
+```
 
 
+# 客户端配置，即处在内网的服务器
+* 下载软件包
+wget https://github.com/fatedier/frp/releases/download/v0.67.0/frp_0.67.0_linux_amd64.tar.gz
+* 修改服务端配置，文件名：frpc.toml
+```
+# 参考配置如下
+serverAddr = "公网服务器ip"
+serverPort = 7000
+auth.token = "取服务端配置的token"
 
+[[proxies]]
+name = "test-tcp"
+type = "tcp"
+localIP = "127.0.0.1"
+# 内网服务的端口
+localPort = 55988
+# 公网代理端口
+remotePort = 55988
+```
+* 内网服务器开启防火墙
+```shell
+ufw allow 55988
+```
+* 公网服务器开启防火墙
+```shell
+ufw allow 55988
+```
 
-使用以下命令启动客户端：
+* 使用以下命令启动客户端
+```
 ./frpc -c ./frpc.toml
+```
 
-# 注册服务
-/usr/lib/systemd/system/frps.service
+# 注册未linux系统服务，并设置为开机启动，以服务端为例
 
+* 创建文件/usr/lib/systemd/system/frps.service，文件内容如下：
+```
 [Unit]
 Description = frp server
 After = network.target syslog.target
@@ -42,46 +74,17 @@ Wants = network.target
 
 [Service]
 Type = simple
-ExecStart = /root/frp_0.67.0_linux_amd64/frps -c /root/frp_0.67.0_linux_amd64/frps.toml
+ExecStart = /取绝对路径/frps -c /取绝对路径/frps.toml
 
 [Install]
 WantedBy = multi-user.target
-
+```
 
 #启动
+```
 systemctl start frps
-
+```
 #配置开机自启
+```
 systemctl enable frps
-
-
-
-
-
-
-
-
-客户端：
-
-
-
-
-[Unit]
-Description = frp client
-After = network.target syslog.target
-Wants = network.target
-
-[Service]
-Type = simple
-ExecStart = /home/frp/frp_0.67.0_linux_amd64/frpc -c /home/frp/frp_0.67.0_linux_amd64/frpc.toml
-
-[Install]
-WantedBy = multi-user.target
-
-
-
-#启动
-systemctl start frpc
-
-#配置开机自启
-systemctl enable frpc
+```
