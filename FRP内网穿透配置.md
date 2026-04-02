@@ -32,7 +32,7 @@ ufw allow 7500
 ```
 
 
-# 客户端配置，即处在内网的服务器
+# 客户端安装，即处在内网的服务器
 * 下载软件包
 ```
 wget https://github.com/fatedier/frp/releases/download/v0.67.0/frp_0.67.0_linux_amd64.tar.gz
