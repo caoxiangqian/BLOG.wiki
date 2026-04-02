@@ -5,7 +5,9 @@ https://gofrp.org/zh-cn/docs/overview/
 
 # 服务端安装，即公网服务器
 * 下载软件包
+```
 wget https://github.com/fatedier/frp/releases/download/v0.67.0/frp_0.67.0_linux_amd64.tar.gz
+```
 * 修改服务端配置，文件名：frps.toml
 ```
 # 参考配置如下
@@ -32,8 +34,10 @@ ufw allow 7500
 
 # 客户端配置，即处在内网的服务器
 * 下载软件包
+```
 wget https://github.com/fatedier/frp/releases/download/v0.67.0/frp_0.67.0_linux_amd64.tar.gz
-* 修改服务端配置，文件名：frpc.toml
+```
+* 修改客户端配置，文件名：frpc.toml
 ```
 # 参考配置如下
 serverAddr = "公网服务器ip"
@@ -80,11 +84,11 @@ ExecStart = /取绝对路径/frps -c /取绝对路径/frps.toml
 WantedBy = multi-user.target
 ```
 
-#启动
+* 启动
 ```
 systemctl start frps
 ```
-#配置开机自启
+* 配置开机自启
 ```
 systemctl enable frps
 ```
