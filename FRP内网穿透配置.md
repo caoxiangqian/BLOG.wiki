@@ -47,7 +47,7 @@ localIP = "127.0.0.1"
 # 内网服务的端口
 localPort = 55988
 # 公网代理端口
-remotePort = 55988
+remotePort = 55989
 ```
 * 内网服务器开启防火墙
 ```shell
@@ -55,7 +55,7 @@ ufw allow 55988
 ```
 * 公网服务器开启防火墙
 ```shell
-ufw allow 55988
+ufw allow 55989
 ```
 
 * 使用以下命令启动客户端
@@ -63,7 +63,7 @@ ufw allow 55988
 ./frpc -c ./frpc.toml
 ```
 
-# 注册未linux系统服务，并设置为开机启动，以服务端为例
+# 注册为linux系统服务，并设置为开机启动，以服务端为例
 
 * 创建文件/usr/lib/systemd/system/frps.service，文件内容如下：
 ```
@@ -88,3 +88,8 @@ systemctl start frps
 ```
 systemctl enable frps
 ```
+
+# 测试
+我的内网部署的web服务，所以访问链接如下
+
+http://公网ip:55989/testweb/index.html
