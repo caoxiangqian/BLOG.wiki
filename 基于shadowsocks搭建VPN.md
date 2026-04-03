@@ -87,7 +87,7 @@ ss -antp | grep 8388
 ufw allow 1081
 ```
 
-## 通过代理端口调用国外服务api
+## 通过代理端口调用国外服务api，基于java实现
 ```java
     @Test
     public void testGetServerTimeBySocket(){
