@@ -43,7 +43,7 @@ ufw allow 8388
 ## 客户端安装，即处于国内的服务器，或自己家的电脑
 apt install shadowsocks-libev
 
-* 新建配置文件: /etc/shadowsocks-libev/local.json
+* 新建配置文件: /etc/shadowsocks-libev/local2kr.json
 ```json
 {
     "server":"服务端ip",
@@ -63,23 +63,19 @@ shadowsocks安装后默认启用的ss-server服务，客户端不需要启动此
 systemctl stop shadowsocks-libev
 systemctl disable shadowsocks-libev
 ```
-* 修改客户端服务配置
-```
-文件路径
-/usr/lib/systemd/system/shadowsocks-libev-local@.service
-修改ExecStart命令行中的配置文件的参数值，修改为local.json
-```
 
 * 启动客户端服务并设置为开机启动
 ```shell
-systemctl start shadowsocks-libev-local@.
-systemctl enable shadowsocks-libev-local@.service
+客户端服务配置文件：/usr/lib/systemd/system/shadowsocks-libev-local@.service
+包含@符号，表示支持多实例，可以搜索关键字：linux systemd 多实例，学习了解
+
+systemctl start shadowsocks-libev-local@local2kr
+systemctl enable shadowsocks-libev-local@local2kr
 ```
-对应进程名：ss-server，默认是开机启动的，无需再设置开机启动
 
 * 检查端口是否已监听
 ```
-ss -antp | grep 8388
+ss -antp | grep 1081
 ```
 
 * 开启客户端防火墙
@@ -87,15 +83,6 @@ ss -antp | grep 8388
 ufw allow 1081
 ```
 
-* 本人客户端优化
-
-软件自带的服务配置文件名很奇怪，所以我拷贝了一份重明明为sslocal.service
-```shell
-cd /usr/lib/systemd/system/
-cp shadowsocks-libev-local@.service sslocal.service
-# 修改执行命令
-system
-```
 
 ## 通过代理端口调用国外服务api，基于java实现
 ```java
