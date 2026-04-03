@@ -87,6 +87,16 @@ ss -antp | grep 8388
 ufw allow 1081
 ```
 
+* 本人客户端优化
+
+软件自带的服务配置文件名很奇怪，所以我拷贝了一份重明明为sslocal.service
+```shell
+cd /usr/lib/systemd/system/
+cp shadowsocks-libev-local@.service sslocal.service
+# 修改执行命令
+system
+```
+
 ## 通过代理端口调用国外服务api，基于java实现
 ```java
     @Test
