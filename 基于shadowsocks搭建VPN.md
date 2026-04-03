@@ -87,4 +87,26 @@ ss -antp | grep 8388
 ufw allow 1081
 ```
 
+## 通过代理端口调用国外服务api
+```java
+    @Test
+    public void testGetServerTimeBySocket(){
+
+        Proxy proxy = new Proxy(Proxy.Type.SOCKS, new InetSocketAddress("192.168.31.57", 1081));
+        OkHttpClient client = new OkHttpClient.Builder().proxy(proxy).build();
+        String url = "https://someapi";
+        Request request = new Request.Builder()
+                .url(url)
+                .build();
+        // execute the request and obtain the response
+        try (Response response = client.newCall(request).execute()) {
+            String res = response.body().string();
+            System.out.println(res);
+            // do something
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        
+    }
+```
 
