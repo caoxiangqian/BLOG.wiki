@@ -57,16 +57,18 @@ apt install shadowsocks-libev
 ```
 
 * 停止和禁用ss-server服务
+
 shadowsocks安装后默认启用的ss-server服务，客户端不需要启动此服务，需要禁用
 ```
 systemctl stop shadowsocks-libev
 systemctl disable shadowsocks-libev
 ```
 * 修改客户端服务配置
+```
 文件路径
 /usr/lib/systemd/system/shadowsocks-libev-local@.service
 修改ExecStart命令行中的配置文件的参数值，修改为local.json
-
+```
 
 * 启动客户端服务并设置为开机启动
 ```shell
@@ -80,9 +82,9 @@ systemctl enable shadowsocks-libev-local@.service
 ss -antp | grep 8388
 ```
 
-* 开启防火墙
+* 开启客户端防火墙
 ```
-ufw allow 8388
+ufw allow 1081
 ```
 
 
