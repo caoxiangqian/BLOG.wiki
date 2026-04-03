@@ -8,7 +8,9 @@ https://github.com/shadowsocks/shadowsocks-libev?tab=readme-ov-file#usage
 
 
 ## 服务端安装，即处于国外的服务器
+```
 apt install shadowsocks-libev
+```
 
 * 修改配置: /etc/shadowsocks-libev/config.json
 ```json
@@ -41,7 +43,17 @@ ufw allow 8388
 
 
 ## 客户端安装，即处于国内的服务器，或自己家的电脑
+```
 apt install shadowsocks-libev
+```
+
+* 停止和禁用ss-server服务
+
+shadowsocks安装后默认启用的ss-server服务，客户端不需要启动此服务，需要禁用
+```
+systemctl stop shadowsocks-libev
+systemctl disable shadowsocks-libev
+```
 
 * 新建配置文件: /etc/shadowsocks-libev/local2kr.json
 ```json
@@ -56,21 +68,14 @@ apt install shadowsocks-libev
 
 ```
 
-* 停止和禁用ss-server服务
-
-shadowsocks安装后默认启用的ss-server服务，客户端不需要启动此服务，需要禁用
-```
-systemctl stop shadowsocks-libev
-systemctl disable shadowsocks-libev
-```
-
 * 启动客户端服务并设置为开机启动
 ```shell
-客户端服务配置文件：/usr/lib/systemd/system/shadowsocks-libev-local@.service
-包含@符号，表示支持多实例，可以搜索关键字：linux systemd 多实例，学习了解
+# 客户端服务文件：/usr/lib/systemd/system/shadowsocks-libev-local@.service， 无需修改此文件
+# 包含@符号，表示支持多实例，可以搜索关键字：linux systemd 多实例，学习了解
 
 systemctl start shadowsocks-libev-local@local2kr
 systemctl enable shadowsocks-libev-local@local2kr
+# @符号后为配置文件名
 ```
 
 * 检查端口是否已监听
