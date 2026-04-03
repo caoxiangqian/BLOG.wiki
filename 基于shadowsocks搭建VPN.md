@@ -22,3 +22,20 @@ apt install shadowsocks-libev
     "method":"chacha20-ietf-poly1305"
 }
 ```
+
+* 重启服务
+```shell
+systemctl restart shadowsocks-libev
+```
+对应进程名：ss-server，默认是开机启动的，无需再设置开机启动
+
+* 检查端口是否已监听
+```
+ss -antp | grep 8388
+```
+
+* 开启防火墙
+```
+ufw allow 8388
+```
+
